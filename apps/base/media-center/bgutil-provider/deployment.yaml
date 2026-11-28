@@ -1,0 +1,31 @@
+# Serveur de PO tokens YouTube pour yt-dlp (plugin youtube de lidarr)
+# cf. https://github.com/brainicism/bgutil-ytdlp-pot-provider
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bgutil-provider
+  namespace: media
+  labels:
+    app.kubernetes.io/name: bgutil-provider
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bgutil-provider
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bgutil-provider
+    spec:
+      containers:
+        - name: bgutil-provider
+          image: brainicism/bgutil-ytdlp-pot-provider:2.0.2
+          resources:
+            requests:
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+          ports:
+            - name: http
+              containerPort: 4416
+              protocol: TCP

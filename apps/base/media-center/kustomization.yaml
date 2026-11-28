@@ -17,4 +17,5 @@ resources:
   - flaresolverr
   - audiobookshelf
   - lidarr
+  - bgutil-provider
   - navidrome

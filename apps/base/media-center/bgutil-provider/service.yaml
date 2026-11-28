@@ -1,0 +1,17 @@
+# Pas de HTTPRoute : le serveur ne doit pas être exposé (risque de RCE d'après l'upstream)
+apiVersion: v1
+kind: Service
+metadata:
+  name: bgutil-provider
+  namespace: media
+  labels:
+    app.kubernetes.io/name: bgutil-provider
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 4416
+      targetPort: 4416
+      protocol: TCP
+  selector:
+    app.kubernetes.io/name: bgutil-provider
