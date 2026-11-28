@@ -30,9 +30,9 @@ spec:
           image: nousresearch/hermes-agent:v2026.9.24
           resources:
             requests:
-              memory: 1.5Gi
+              memory: 2Gi
             limits:
-              memory: 3.5Gi
+              memory: 4Gi
           # Contourne l'entrypoint s6-overlay, qui exige de démarrer en root
           command: ["hermes", "gateway", "run"]
           env:
