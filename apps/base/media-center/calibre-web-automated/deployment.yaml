@@ -1,0 +1,59 @@
+# cf. https://github.com/crocodilestick/calibre-web-automated
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: calibre-web-automated
+  namespace: media
+  labels:
+    app.kubernetes.io/name: calibre-web-automated
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: calibre-web-automated
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: calibre-web-automated
+    spec:
+      containers:
+        - name: calibre-web-automated
+          image: crocodilestick/calibre-web-automated:v4.0.8
+          resources:
+            requests:
+              memory: 512Mi
+            limits:
+              memory: 1536Mi
+          env:
+            - name: PUID
+              value: "1057"
+            - name: PGID
+              value: "1056"
+            - name: TZ
+              value: Europe/Paris
+            # Volumes sur NFS : surveillance par polling au lieu d'inotify, WAL SQLite désactivé
+            - name: NETWORK_SHARE_MODE
+              value: "true"
+          ports:
+            - name: http
+              containerPort: 8083
+              protocol: TCP
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: ingest
+              mountPath: /cwa-book-ingest
+            - name: library
+              mountPath: /calibre-library
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: calibre-web-automated-config
+        - name: ingest
+          persistentVolumeClaim:
+            claimName: books-ingest
+        - name: library
+          persistentVolumeClaim:
+            claimName: books

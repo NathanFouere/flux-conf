@@ -6,6 +6,7 @@ resources:
   - pvc-media.yaml
   - pvc-downloads.yaml
   - pvc-music.yaml
+  - pvc-books.yaml
   - protonvpn-secret.yaml
   - jellyfin
   - radarr
@@ -19,3 +20,5 @@ resources:
   - lidarr
   - bgutil-provider
   - navidrome
+  - calibre-web-automated
+  - shelfmark

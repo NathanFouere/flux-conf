@@ -1,0 +1,27 @@
+# Bibliothèque Calibre (gérée par calibre-web-automated)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: books
+  namespace: media
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: nfs
+  resources:
+    requests:
+      storage: 50Gi
+---
+# Dossier d'import partagé : shelfmark y dépose les livres, calibre-web-automated les importe puis les supprime
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: books-ingest
+  namespace: media
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: nfs
+  resources:
+    requests:
+      storage: 5Gi

@@ -1,0 +1,54 @@
+# Recherche et téléchargement de livres (Anna's Archive, Libgen, Prowlarr…), dépose dans books-ingest
+# cf. https://github.com/calibrain/shelfmark
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shelfmark
+  namespace: media
+  labels:
+    app.kubernetes.io/name: shelfmark
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: shelfmark
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: shelfmark
+    spec:
+      containers:
+        - name: shelfmark
+          image: ghcr.io/calibrain/shelfmark:v1.7.2
+          resources:
+            requests:
+              memory: 512Mi
+            limits:
+              memory: 2Gi
+          env:
+            - name: PUID
+              value: "1057"
+            - name: PGID
+              value: "1056"
+            - name: TZ
+              value: Europe/Paris
+            - name: SESSION_COOKIE_SECURE
+              value: "true"
+          ports:
+            - name: http
+              containerPort: 8084
+              protocol: TCP
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: ingest
+              mountPath: /books
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: shelfmark-config
+        - name: ingest
+          persistentVolumeClaim:
+            claimName: books-ingest
