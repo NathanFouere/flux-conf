@@ -36,6 +36,9 @@ spec:
               value: Europe/Paris
             - name: SESSION_COOKIE_SECURE
               value: "true"
+            # cf. https://github.com/calibrain/shelfmark/blob/main/docs/environment-variables.md
+            - name: SOCKETIO_ALLOWED_ORIGINS
+              value: "https://shelfmark.nathan-fouere.com"
           ports:
             - name: http
               containerPort: 8084
