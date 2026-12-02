@@ -92,13 +92,6 @@ spec:
         size: 5Gi
         finalizers:
           - kubernetes.io/pvc-protection
-      additionalDataSources:
-        - name: Raspberry-Pi-Prometheus
-          type: prometheus
-          uid: raspberry-pi-prometheus
-          access: proxy
-          url: http://192.168.1.23:9090
-          isDefault: false
     prometheus:
       prometheusSpec:
         retention: 15d
