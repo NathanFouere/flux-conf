@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: anki-sync
-          image: chrislongros/anki-sync-server-enhanced:26.09.4
+          image: chrislongros/anki-sync-server-enhanced:26.09.5
           resources:
             requests:
               memory: 64Mi
