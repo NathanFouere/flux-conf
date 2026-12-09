@@ -15,6 +15,10 @@ spec:
       labels:
         app.kubernetes.io/name: qbittorrent
     spec:
+      dnsPolicy: "None"
+      dnsConfig:
+        nameservers:
+          - 127.0.0.1
       # cf. https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
       initContainers:
         - name: gluetun
@@ -39,10 +43,6 @@ spec:
               value: "50413,8080"
             - name: FIREWALL_OUTBOUND_SUBNETS
               value: "10.0.0.0/8"
-            - name: DNS_KEEP_NAMESERVER
-              value: "on"
-            - name: DOT
-              value: "off"
             - name: WIREGUARD_PRIVATE_KEY
               valueFrom:
                 secretKeyRef:
