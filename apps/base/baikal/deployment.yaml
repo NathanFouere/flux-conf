@@ -16,7 +16,7 @@ spec:
       containers:
         - name: baikal
           # ckulka/baikal nginx images stopped getting PHP updates (8.1 EOL); this one tracks php:8.3-fpm
-          image: srstone/dkr-baikal:0.13.0
+          image: srstone/dkr-baikal:0.13.1
           resources:
             requests:
               memory: 64Mi
