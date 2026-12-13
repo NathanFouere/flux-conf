@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Flux GitOps config of the self-hosted k3s cluster. Manifest comments and commits are in French; talk to the user in French. The cluster itself (k3s VMs, NFS) is in `~/nix-cfg`.
+Flux GitOps config of the self-hosted k3s cluster. Manifest comments and commits are in French; talk to the user in French. The cluster itself (k3s on thinkcentre-1 and thinkcentre-2, NFS) is in `~/nix-cfg`.
 
 ## Layout
 
