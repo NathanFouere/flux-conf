@@ -7,6 +7,9 @@ metadata:
     app.kubernetes.io/name: qbittorrent
 spec:
   replicas: 1
+  # cf. https://github.com/qdm12/gluetun-wiki/blob/main/setup/advanced/kubernetes.md#adding-ipv6-rule--file-exists
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app.kubernetes.io/name: qbittorrent
@@ -55,6 +58,11 @@ spec:
             periodSeconds: 5
             timeoutSeconds: 5
             failureThreshold: 60
+          # cf. https://github.com/qdm12/gluetun-wiki/blob/main/setup/advanced/kubernetes.md#adding-ipv6-rule--file-exists
+          lifecycle:
+            postStart:
+              exec:
+                command: ["/bin/sh", "-c", "(ip rule del table 51820; ip -6 rule del table 51820) || true"]
           securityContext:
             capabilities:
               add:
