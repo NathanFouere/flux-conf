@@ -75,12 +75,6 @@ spec:
             - name: calendar-profile-secrets
               mountPath: /run/secrets/hermes-calendar
               readOnly: true
-            - name: evenements-profile-secrets
-              mountPath: /run/secrets/hermes-evenements
-              readOnly: true
-            - name: veille-profile-secrets
-              mountPath: /run/secrets/hermes-veille
-              readOnly: true
             - name: emplois-profile-secrets
               mountPath: /run/secrets/hermes-emplois
               readOnly: true
@@ -150,12 +144,6 @@ spec:
             - name: calendar-profile-secrets
               mountPath: /run/secrets/hermes-calendar
               readOnly: true
-            - name: evenements-profile-secrets
-              mountPath: /run/secrets/hermes-evenements
-              readOnly: true
-            - name: veille-profile-secrets
-              mountPath: /run/secrets/hermes-veille
-              readOnly: true
             - name: emplois-profile-secrets
               mountPath: /run/secrets/hermes-emplois
               readOnly: true
@@ -222,36 +210,6 @@ spec:
                       path: TELEGRAM_ALLOWED_USERS
                     - key: glm-api-key
                       path: GLM_API_KEY
-        - name: evenements-profile-secrets
-          projected:
-            defaultMode: 0440
-            sources:
-              - secret:
-                  name: hermes-secrets
-                  items:
-                    - key: glm-api-key
-                      path: GLM_API_KEY
-        - name: veille-profile-secrets
-          projected:
-            defaultMode: 0440
-            sources:
-              - secret:
-                  name: hermes-secrets
-                  items:
-                    - key: glm-api-key
-                      path: GLM_API_KEY
-              - secret:
-                  name: hermes-secrets
-                  items:
-                    - key: zotero-api-key
-                      path: ZOTERO_API_KEY
-                    - key: zotero-library-id
-                      path: ZOTERO_LIBRARY_ID
-              - secret:
-                  name: hermes-secrets
-                  items:
-                    - key: openwebui-api-key
-                      path: OPENWEBUI_API_KEY
         - name: emplois-profile-secrets
           projected:
             defaultMode: 0440
