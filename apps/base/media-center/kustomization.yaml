@@ -19,6 +19,7 @@ resources:
   - audiobookshelf
   - lidarr
   - bgutil-provider
+  - slskd
   - navidrome
   - calibre-web-automated
   - shelfmark

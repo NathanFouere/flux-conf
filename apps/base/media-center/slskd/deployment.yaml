@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: slskd
+  namespace: media
+  labels:
+    app.kubernetes.io/name: slskd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: slskd
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: slskd
+    spec:
+      securityContext:
+        runAsUser: 1057
+        runAsGroup: 1056
+      containers:
+        - name: slskd
+          image: slskd/slskd:0.26.2
+          resources:
+            requests:
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          env:
+            - name: SLSKD_DOWNLOADS_DIR
+              value: /downloads/slskd
+            - name: SLSKD_INCOMPLETE_DIR
+              value: /downloads/slskd-incomplete
+          envFrom:
+            - secretRef:
+                name: slskd-secret
+          ports:
+            - name: http
+              containerPort: 5030
+              protocol: TCP
+          volumeMounts:
+            - name: config
+              mountPath: /app
+            - name: downloads
+              mountPath: /downloads
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: slskd-config
+        - name: downloads
+          persistentVolumeClaim:
+            claimName: qbitt-download
