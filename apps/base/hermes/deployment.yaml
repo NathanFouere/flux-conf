@@ -75,8 +75,8 @@ spec:
             - name: calendar-profile-secrets
               mountPath: /run/secrets/hermes-calendar
               readOnly: true
-            - name: emplois-profile-secrets
-              mountPath: /run/secrets/hermes-emplois
+            - name: evenements-profile-secrets
+              mountPath: /run/secrets/hermes-evenements
               readOnly: true
             - name: notes-profile-secrets
               mountPath: /run/secrets/hermes-notes
@@ -144,8 +144,8 @@ spec:
             - name: calendar-profile-secrets
               mountPath: /run/secrets/hermes-calendar
               readOnly: true
-            - name: emplois-profile-secrets
-              mountPath: /run/secrets/hermes-emplois
+            - name: evenements-profile-secrets
+              mountPath: /run/secrets/hermes-evenements
               readOnly: true
             - name: notes-profile-secrets
               mountPath: /run/secrets/hermes-notes
@@ -210,7 +210,7 @@ spec:
                       path: TELEGRAM_ALLOWED_USERS
                     - key: glm-api-key
                       path: GLM_API_KEY
-        - name: emplois-profile-secrets
+        - name: evenements-profile-secrets
           projected:
             defaultMode: 0440
             sources:
