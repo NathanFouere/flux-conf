@@ -33,3 +33,13 @@ spec:
       chartRef:
         kind: OCIRepository
         name: << inputs.provider.name >>
+      values:
+        # cf. https://fluxoperator.dev/docs/web-ui/ingress/
+        web:
+          httpRoute:
+            enabled: true
+            parentRefs:
+              - name: traefik-gateway
+                namespace: kube-system
+            hostnames:
+              - flux.nathan-fouere.com

@@ -9,6 +9,8 @@ resources:
   - ../base/hermes
   - ../base/anki
   - ../base/open-webui
+  - ../base/tailscale
+  - ../base/certificates
 patches:
   - path: website-values.yaml
     target:

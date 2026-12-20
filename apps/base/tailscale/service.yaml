@@ -1,0 +1,22 @@
+# cf. https://tailscale.com/docs/kubernetes-operator/ingress/expose-workload-to-tailnet-l3
+apiVersion: v1
+kind: Service
+metadata:
+  name: traefik-tailscale
+  namespace: kube-system
+  annotations:
+    tailscale.com/proxy-group: ingress-proxies
+    tailscale.com/hostname: traefik
+spec:
+  type: LoadBalancer
+  loadBalancerClass: tailscale
+  selector:
+    app.kubernetes.io/name: traefik
+    app.kubernetes.io/instance: traefik-kube-system
+  ports:
+    - name: web
+      port: 80
+      targetPort: web
+    - name: websecure
+      port: 443
+      targetPort: websecure
