@@ -7,5 +7,5 @@ resources:
   - httproute.yaml
 configMapGenerator:
   - name: navidrome-config
-    files:
-      - navidrome.toml
+    literals:
+      - navidrome.toml=DbPath = "/data/navidrome.db?_journal_mode=DELETE&_busy_timeout=15000&_foreign_keys=on"
