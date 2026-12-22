@@ -38,7 +38,13 @@ spec:
             - name: ND_SCANNER_SCHEDULE
               value: "@every 1h"
             - name: ND_CONFIGFILE
-              value: /config/navidrome.toml
+              value: /config/navidrome.toml/
+            - name: ND_CACHEFOLDER
+              value: /cache
+            - name: ND_IMAGECACHESIZE
+              value: 500MB
+            - name: ND_TRANSCODINGCACHESIZE
+              value: 500MB
           ports:
             - name: http
               containerPort: 4533
@@ -57,7 +63,12 @@ spec:
             - name: config
               mountPath: /config
               readOnly: true
+            - name: cache
+              mountPath: /cache
       volumes:
+        - name: cache
+          emptyDir:
+            sizeLimit: 1500Mi
         - name: config
           configMap:
             name: navidrome-config
