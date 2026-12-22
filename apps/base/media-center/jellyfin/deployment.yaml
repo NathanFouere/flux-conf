@@ -23,6 +23,7 @@ spec:
               memory: 768Mi
             limits:
               memory: 1.5Gi
+              gpu.intel.com/i915: "1"
           ports:
             - name: http
               containerPort: 8096
