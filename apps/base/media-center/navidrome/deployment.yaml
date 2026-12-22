@@ -37,8 +37,8 @@ spec:
               value: https://navidrome.nathan-fouere.com
             - name: ND_SCANNER_SCHEDULE
               value: "@every 1h"
-            - name: ND_DBPATH
-              value: /data/navidrome.db?_journal_mode=DELETE&_busy_timeout=15000&_foreign_keys=on
+            - name: ND_CONFIGFILE
+              value: /config/navidrome.toml
           ports:
             - name: http
               containerPort: 4533
@@ -54,7 +54,13 @@ spec:
             - name: music
               mountPath: /music
               readOnly: true
+            - name: config
+              mountPath: /config
+              readOnly: true
       volumes:
+        - name: config
+          configMap:
+            name: navidrome-config
         - name: data
           persistentVolumeClaim:
             claimName: navidrome-data

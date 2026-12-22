@@ -5,3 +5,7 @@ resources:
   - deployment.yaml
   - service.yaml
   - httproute.yaml
+configMapGenerator:
+  - name: navidrome-config
+    files:
+      - navidrome.toml
