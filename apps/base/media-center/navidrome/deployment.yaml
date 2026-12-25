@@ -38,7 +38,7 @@ spec:
             - name: ND_SCANNER_SCHEDULE
               value: "@every 1h"
             - name: ND_CONFIGFILE
-              value: /config/navidrome.toml/
+              value: /config/navidrome.toml
             - name: ND_CACHEFOLDER
               value: /cache
             - name: ND_IMAGECACHESIZE
