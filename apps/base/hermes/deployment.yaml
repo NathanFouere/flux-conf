@@ -36,11 +36,11 @@ spec:
           # Contourne l'entrypoint s6-overlay, qui exige de démarrer en root
           command: ["hermes", "gateway", "run"]
           env:
-            - name: GLM_API_KEY
+            - name: MISTRAL_API_KEY
               valueFrom:
                 secretKeyRef:
                   name: hermes-secrets
-                  key: glm-api-key
+                  key: mistral-api-key
             - name: TELEGRAM_BOT_TOKEN
               valueFrom:
                 secretKeyRef:
@@ -101,11 +101,11 @@ spec:
               memory: 1Gi
           command: ["hermes", "dashboard", "--host", "0.0.0.0", "--port", "9119", "--no-open"]
           env:
-            - name: GLM_API_KEY
+            - name: MISTRAL_API_KEY
               valueFrom:
                 secretKeyRef:
                   name: hermes-secrets
-                  key: glm-api-key
+                  key: mistral-api-key
             - name: GH_TOKEN
               valueFrom:
                 secretKeyRef:
@@ -184,8 +184,8 @@ spec:
                       path: TELEGRAM_ALLOWED_USERS
                     - key: siyuan-token
                       path: SIYUAN_TOKEN
-                    - key: glm-api-key
-                      path: GLM_API_KEY
+                    - key: mistral-api-key
+                      path: MISTRAL_API_KEY
               - secret:
                   name: hermes-secrets
                   items:
@@ -208,8 +208,8 @@ spec:
                       path: CALDAV_PASSWORD
                     - key: telegram-allowed-users
                       path: TELEGRAM_ALLOWED_USERS
-                    - key: glm-api-key
-                      path: GLM_API_KEY
+                    - key: mistral-api-key
+                      path: MISTRAL_API_KEY
         - name: evenements-profile-secrets
           projected:
             defaultMode: 0440
@@ -217,8 +217,8 @@ spec:
               - secret:
                   name: hermes-secrets
                   items:
-                    - key: glm-api-key
-                      path: GLM_API_KEY
+                    - key: mistral-api-key
+                      path: MISTRAL_API_KEY
         - name: notes-profile-secrets
           projected:
             defaultMode: 0440
@@ -226,8 +226,8 @@ spec:
               - secret:
                   name: hermes-secrets
                   items:
-                    - key: glm-api-key
-                      path: GLM_API_KEY
+                    - key: mistral-api-key
+                      path: MISTRAL_API_KEY
                     - key: telegram-allowed-users
                       path: TELEGRAM_ALLOWED_USERS
                     - key: siyuan-token
@@ -239,8 +239,8 @@ spec:
               - secret:
                   name: hermes-secrets
                   items:
-                    - key: glm-api-key
-                      path: GLM_API_KEY
+                    - key: mistral-api-key
+                      path: MISTRAL_API_KEY
                     - key: telegram-allowed-users
                       path: TELEGRAM_ALLOWED_USERS
                     - key: siyuan-token
@@ -254,8 +254,8 @@ spec:
               - secret:
                   name: hermes-secrets
                   items:
-                    - key: glm-api-key
-                      path: GLM_API_KEY
+                    - key: mistral-api-key
+                      path: MISTRAL_API_KEY
                     - key: telegram-allowed-users
                       path: TELEGRAM_ALLOWED_USERS
                     - key: siyuan-token

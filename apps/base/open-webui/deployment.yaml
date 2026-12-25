@@ -46,12 +46,12 @@ spec:
             - name: ENABLE_OLLAMA_API
               value: "false"
             - name: OPENAI_API_BASE_URLS
-              value: "https://api.z.ai/api/coding/paas/v4"
+              value: "https://api.mistral.ai/v1"
             - name: OPENAI_API_KEYS
               valueFrom:
                 secretKeyRef:
                   name: open-webui-secrets
-                  key: glm-api-key
+                  key: mistral-api-key
             - name: ANONYMIZED_TELEMETRY
               value: "false"
             - name: SCARF_NO_ANALYTICS
