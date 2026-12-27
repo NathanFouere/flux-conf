@@ -33,6 +33,10 @@ spec:
               value: "protonvpn"
             - name: VPN_TYPE
               value: "wireguard"
+            # IPv4 seul (défaut d'avant la v3.41.4) : l'IPv6 ne passe pas dans le tunnel.
+            # cf. https://github.com/qdm12/gluetun/commit/76f34484
+            - name: WIREGUARD_ADDRESSES
+              value: "10.2.0.2/32"
             - name: SERVER_NAMES
               valueFrom:
                 secretKeyRef:
