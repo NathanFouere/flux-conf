@@ -22,7 +22,7 @@ spec:
       initContainers:
         - name: gluetun
           restartPolicy: Always
-          image: ghcr.io/qdm12/gluetun:v3.41.3
+          image: ghcr.io/qdm12/gluetun:v3.41.4
           resources:
             requests:
               memory: 128Mi
