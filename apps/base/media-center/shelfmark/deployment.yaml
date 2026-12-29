@@ -46,6 +46,8 @@ spec:
               mountPath: /config
             - name: ingest
               mountPath: /books
+            - name: downloads
+              mountPath: /downloads
       volumes:
         - name: config
           persistentVolumeClaim:
@@ -53,3 +55,6 @@ spec:
         - name: ingest
           persistentVolumeClaim:
             claimName: books-ingest
+        - name: downloads
+          persistentVolumeClaim:
+            claimName: qbitt-download
