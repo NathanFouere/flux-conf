@@ -1,5 +1,3 @@
-# Recherche et téléchargement de livres (Anna's Archive, Libgen, Prowlarr…), dépose dans books-ingest
-# cf. https://github.com/calibrain/shelfmark
 apiVersion: apps/v1
 kind: Deployment
 metadata:
