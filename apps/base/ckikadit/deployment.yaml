@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ckikadit
+  labels:
+    app.kubernetes.io/name: ckikadit
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ckikadit
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ckikadit
+    spec:
+      containers:
+        - name: ckikadit
+          image: nathanfouere/qui-a-dit-ca:1.0.0
+          resources:
+            requests:
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          env:
+            - name: PORT
+              value: "3000"
+            - name: TZ
+              value: "Europe/Paris"
+          ports:
+            - name: http
+              containerPort: 3000
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 30

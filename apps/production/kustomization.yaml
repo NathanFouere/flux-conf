@@ -9,6 +9,7 @@ resources:
   - ../base/hermes
   - ../base/anki
   - ../base/open-webui
+  - ../base/ckikadit
   - ../base/tailscale
   - ../base/certificates
 patches:
